@@ -1,0 +1,78 @@
+/* Light on the growth rings, with the meadow still visible behind the dial. */
+body.journey.near #chapter #year{
+ position:relative;z-index:2;min-height:44px;gap:8px;background:none;
+ color:#fff5d9;font:19px/1 Georgia,"Songti SC",serif;letter-spacing:.13em;
+ text-shadow:0 1px 4px #1c1428,0 0 14px #392322ab;transform:none
+}
+body.journey.near #chapter #year::after{
+ content:"";width:25px;height:22px;border:none;display:block;transform:none;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 26' fill='%23ffe5a0'%3E%3Cpath d='M2 22Q15 19 25 6M13 18Q15 9 11 6Q7 12 13 18M17 15Q22 20 29 14Q24 11 17 15M20 12Q30 11 29 2Q21 3 20 12' stroke='%23ffe6ac' stroke-width='1.1'/%3E%3Cpath fill='none' stroke='%2395683f' stroke-width='.75' d='m20 12 7-8M13 18 11 9m6 6 9-1'/%3E%3C/svg%3E");
+ filter:drop-shadow(0 1px 4px #64381499);transition:transform .45s
+}
+body.journey.near #chapter #year[aria-expanded=true]::after{transform:rotate(-35deg)}
+body.journey.near.dialOpen main #chapter{z-index:32;opacity:1!important;pointer-events:none}
+body.journey.near.dialOpen main header,body.journey.near.dialOpen #pocketTools,
+body.journey.near.dialOpen #seasonPicker,body.journey.near.dialOpen>footer{opacity:.3;pointer-events:none}
+#yearOrbit{position:fixed;inset:0;z-index:1;visibility:hidden;pointer-events:none;touch-action:none;overflow:hidden;opacity:0;transition:opacity .34s,visibility .34s;-webkit-tap-highlight-color:transparent;user-select:none}
+#yearOrbit.shown{pointer-events:auto;opacity:1;visibility:visible}
+#yearOrbit .yearShade{position:absolute;inset:0;background:
+ radial-gradient(ellipse min(640px,69vw) 70% at 0 47%,#0b1423ba 0%,#11182a77 49%,transparent 100%),
+ linear-gradient(90deg,#12172887,transparent min(70vw,690px));pointer-events:none}
+#yearOrbit .yearWood{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;transform-origin:left 48%;transform:scale(.72);transition:transform .58s cubic-bezier(.15,.76,.18,1);filter:drop-shadow(0 0 5px #feb75066)}
+#yearOrbit.shown .yearWood{transform:scale(1)}
+#yearOrbit .yearSpeech{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.journey #yearOrbit #years{
+ position:absolute;top:0;bottom:0;left:0;display:block;height:100%;max-height:none;
+ background:none;box-shadow:none;backdrop-filter:none;border:none;border-radius:0;
+ padding:0;overflow:visible;touch-action:none;cursor:grab;animation:none
+}
+body.journey #yearOrbit #years:active{cursor:grabbing}
+body.journey #yearOrbit #years button{
+ position:absolute;top:0;left:0;width:155px;height:62px;min-height:0;display:flex;
+ align-items:center;justify-content:flex-start;padding:0;gap:5px;border:none;box-shadow:none;
+ color:#fff4df;background:none;letter-spacing:.09em;text-shadow:0 2px 5px #100919,0 0 14px #382012bf;
+ touch-action:none;transition:none;white-space:nowrap;font:21px/1 Georgia,"Songti SC",serif
+}
+#yearOrbit #years button strong{display:block;font:inherit;letter-spacing:.11em;transform:scale(var(--yearScale));transform-origin:left center;pointer-events:none}
+#yearOrbit #years .yrStar{width:44px;height:44px;overflow:visible;flex:none;pointer-events:none;fill:none;stroke:#ffe3a1;stroke-width:.8;filter:drop-shadow(0 0 5px #ffc15498)}
+#yearOrbit #years .yrStar>*{transform-box:fill-box;transform-origin:center;transition:transform .32s,opacity .32s}
+#yearOrbit .yrStar .core{fill:#fff5cd}
+#yearOrbit .yrStar .halo,#yearOrbit .yrStar .orbit,#yearOrbit .yrStar .rays{opacity:0;transform:scale(.45)}
+#yearOrbit .yrStar .spark{fill:#ffe5af;stroke:none;transform:scale(.45)}
+#yearOrbit [data-year]:first-child .yrStar .spark{fill:#ffceb2;transform:scale(.72)}
+#yearOrbit [data-year]:first-child .yrStar .rays{opacity:1;transform:scale(.7);stroke:#ffe2d0}
+#yearOrbit #years button.central{color:#ffedbc}
+#yearOrbit #years .central .yrStar{filter:drop-shadow(0 0 5px #ffa01e) drop-shadow(0 0 12px #f9a62ebd)}
+#yearOrbit .central .yrStar .halo{opacity:.5;transform:scale(1.2);stroke-dasharray:1.2 3}
+#yearOrbit .central .yrStar .orbit{opacity:.9;transform:scale(1.35)}
+#yearOrbit .central .yrStar .rays{opacity:1;transform:scale(1)}
+#yearOrbit .central .yrStar .spark{fill:#fff1c6;transform:scale(1)}
+#yearOrbit .central[data-year]:first-child .yrStar .core{fill:#ffac91;stroke:#fff6da}
+#yearOrbit .central[data-year]:first-child .yrStar .halo{stroke:#ffc9b2;stroke-width:1.6;opacity:1}
+#yearOrbit .central[data-year]:first-child .yrStar .spark{fill:#ffc89d}
+#yearOrbit .central[data-year]:first-child .yrStar .rays{stroke:#ffe6d7;transform:scale(1.34)}
+.yearFlare{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:34}
+.yearFlare i{position:absolute;left:0;top:0;display:block;border-radius:50%;background:#fff2b9;box-shadow:0 0 6px 1px #ffce769c}
+body.journey #yearOrbit #years button::after{
+ content:attr(data-total);display:block;position:absolute;left:52px;top:calc(50% + 23px);
+ font:13px/1.2 Georgia,"Songti SC",SimSun,serif;letter-spacing:.18em;color:#ffe4a9;
+ width:auto;height:auto;background:none;border:none;box-shadow:none;opacity:0;transition:opacity .16s;pointer-events:none
+}
+body.journey #yearOrbit #years button.central::after{opacity:.9}
+body.journey #yearOrbit #years button:hover strong{color:#fff5cc;text-shadow:0 0 11px #ffcb71,0 1px 4px #221120}
+body.journey #yearOrbit #years button:not(.central):hover .spark{transform:scale(.8)}
+@media(max-width:680px){
+ body.journey.near #chapter #year{font-size:16px;gap:5px}
+ body.journey.near #chapter #year::after{width:20px}
+ body.journey #yearOrbit #years button{font-size:18px;height:52px;gap:3px;width:138px}
+ body.journey #yearOrbit #years button::after{left:49px;font-size:12px;top:calc(50% + 20px)}
+ #yearOrbit .yearShade{background:linear-gradient(90deg,#111928db,#11182788 33%,#13132a12 84%)}
+}
+@media(max-height:510px){
+ body.journey #yearOrbit #years button{height:min(42px,11dvh);font-size:16px}
+ body.journey #yearOrbit #years button::after{left:128px;top:calc(50% - 6px);font-size:12px}
+ body.journey #yearOrbit #years button.central{width:182px}
+}
+body.still #yearOrbit,body.still #yearOrbit *,body.still #yearOrbit *::after{transition:none!important}
+@media(prefers-reduced-motion:reduce){#yearOrbit,#yearOrbit *,#yearOrbit *::after{transition:none!important}}
+

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="same-origin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/app.webmanifest">
+<title>四季相册</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:32px 20px;color:#f8e8ce;background:radial-gradient(ellipse at 50% 5%,#6c5765,transparent 65%),linear-gradient(#302a42,#171a2a);font-family:Georgia,"Songti SC",SimSun,serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(1.3px 1.3px at 19% 22%,#ffecd6,transparent),radial-gradient(1px 1px at 74% 64%,#fae5bd,transparent);background-size:237px 219px,174px 157px;opacity:.55}
+main{width:min(330px,100%);text-align:center;position:relative}
+svg{width:150px;display:block;margin:auto;filter:drop-shadow(0 0 24px #ffd69e33)}
+h1{font-size:29px;font-weight:400;letter-spacing:.32em;margin:26px 0 42px;text-indent:.32em}
+label{display:block;font-size:14px;letter-spacing:.16em;color:#e4d5c9}
+input,button{display:block;width:100%;font:inherit;border:0;border-radius:4px}
+input{background:#18162755;color:#fff;text-align:center;font:18px Georgia;letter-spacing:.12em;padding:14px;margin:14px 0;border:1px solid #ffe4bf66}
+button{background:#f4dfbb;color:#432e37;padding:14px;cursor:pointer;letter-spacing:.3em;text-indent:.3em}
+button:hover{background:#fff0da}
+:focus-visible{outline:2px solid #ffdeb7;outline-offset:4px}
+p{margin:12px 0 0;font-size:14px;line-height:1.7;color:#ffd6ba}
+p:empty{display:none}
+</style>
+<main>
+<svg viewBox="0 0 150 108" fill="none" aria-hidden="true">
+ <circle cx="75" cy="46" r="43" fill="#ffdfaf"/>
+ <path fill="#664853" d="M72 94Q77 78 69 64L52 55 69 60 62 45 74 60 76 37 79 58 98 42 81 64Q75 76 81 94Z"/>
+ <path fill="#a55d56" d="M28 56Q16 49 36 41Q32 32 52 30Q53 20 70 22Q87 12 99 30Q119 29 116 41Q138 54 111 56Q94 60 80 51Q69 60 56 54Q42 61 28 56"/>
+ <path fill="#db9071" d="M36 41Q34 33 54 31Q54 20 71 23Q87 14 99 30Q112 29 115 38Q103 45 89 40Q77 48 59 41Q46 46 36 41"/>
+ <path fill="#453342" d="M4 99Q75 84 146 99Q72 102 4 99"/>
+ <path d="M96 94Q94 87 98 83L97 77 101 80H105L109 77 108 84Q112 90 110 94M109 93Q119 96 118 88" stroke="#453342" stroke-width="3" fill="#453342" stroke-linecap="round"/>
+</svg>
+<h1>四季相册</h1>
+<form method="post" action="/" autocomplete="off">
+ <label for="secret">请输入访问密码</label>
+ <input id="secret" name="password" type="password" required maxlength="128" autocomplete="off" spellcheck="false">
+ <button type="submit">打开</button>
+ <!--visit-notice-->
+ <p role="alert"><!--message--></p>
+</form>
+</main>
+</html>

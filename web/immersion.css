@@ -1,0 +1,83 @@
+/* Seasonal light, paper cranes and transitions in the local edition. */
+body.journey #settings{max-height:min(86dvh,720px);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+body.journey #settings input[type=range]{min-height:20px}
+body.journey.gathering :is(main,#tree,body>footer,#pocketTools){pointer-events:none}
+body.journey.gathering :is(main header,#chapter,#seasonPicker,#pocketTools,body>footer){opacity:0!important;transition:opacity .38s}
+.silkFlight{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:37}
+.silkFlight i{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#fff8d7;box-shadow:0 0 6px 2px #ffc468,0 0 14px 6px #ffa5677a;opacity:0}
+.silkFlight i:first-child{box-shadow:0 0 4px 2px #ffe1a6,0 0 22px 12px #ffbe5aab,0 0 60px 35px #ffc68052}
+body.journey #moon{--weather:#f1afc4;--reflection:#766481}
+body.journey #moon .hue{opacity:.42;mask-image:radial-gradient(ellipse 78% 46% at 50% 48%,black 12%,transparent 96%);transition:background-color 1.6s}
+body.journey #moon .hue:before,body.journey #moon .hue:after{content:"";position:absolute;inset:0;transition:background-color 1.7s}
+body.journey #moon .hue:before{background-color:var(--weather);mask-image:radial-gradient(ellipse 76% 38% at 25% 58%,black 0%,transparent 89%);opacity:.8}
+body.journey #moon .hue:after{background-color:var(--reflection);mask-image:radial-gradient(ellipse 53% 13% at 55% 76%,black 0%,transparent 93%)}
+body.journey #moon .shade:before,body.journey #moon .shade:after{content:"";position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;transition:background-color 1.55s}
+body.journey #moon .shade:before{background-color:var(--weather);opacity:.31;mask-image:radial-gradient(ellipse 35% 24% at 50% 13%,black,transparent 80%),radial-gradient(ellipse 100% 13% at 50% 76%,black,transparent)}
+body.journey #moon .shade:after{background-color:var(--reflection);opacity:.42;mask-image:radial-gradient(ellipse 24% 7% at 50% 81%,black,transparent)}
+body.journey.still #moon :is(.shade,.hue),body.journey.still #moon :is(.shade,.hue):before,body.journey.still #moon :is(.shade,.hue):after{transition:none}
+body.journey #letters{width:min(462px,92vw);max-height:88dvh;padding:clamp(20px,4vw,34px);overflow:auto;overscroll-behavior:contain;border:1px solid #fff4d9;border-radius:5px;background:radial-gradient(ellipse at 12% 0,#fffefa 4%,#fffaf1b0 56%,#f8e9d1),#f5e8d2;box-shadow:0 25px 100px #100c2070,inset 0 0 0 6px #fff8eb,inset 0 0 0 7px #c08e502d;color:#553e35;letter-spacing:.045em}
+body.journey #letters::backdrop{background:linear-gradient(#0e162658,#15152d85);backdrop-filter:blur(8px)}
+body.journey #letters header{gap:8px;padding:0;margin-bottom:12px;opacity:1;pointer-events:auto}
+body.journey #letters h2{font:clamp(22px,5vw,26px)/1.4 ink,KaiTi,serif;letter-spacing:.13em}
+body.journey #letters header button{padding:0;width:40px;height:40px;line-height:1;font-size:23px;border:0;color:#805636}
+body.journey #letters .thread{max-height:27dvh;font-size:14px;color:#865d4b;scrollbar-width:none}
+body.journey #letters article{color:#553e35;font-size:15px;line-height:1.85;padding:12px 2px;border-color:#bc926536}
+body.journey #letters article button{color:#996c49;font-size:12px;margin-bottom:4px;white-space:normal}
+body.journey #letters article.addressed{background:linear-gradient(90deg,#f1d6a757,#fff5dd18)}
+body.journey #letters :is(input,textarea){border:0;border-bottom:1px solid #b0845138;border-radius:0;outline-offset:3px;outline-color:#a76545;background:transparent;padding:5px 2px;line-height:30px;letter-spacing:.04em}
+body.journey #letters textarea{background:repeating-linear-gradient(transparent 0 29px,#bc926536 29px 30px) 0 6px;min-height:70px;resize:none;scrollbar-width:none;border:0}
+body.journey #letters :is(input,textarea)::placeholder{color:#967e66}
+body.journey #letters .actions{line-height:1.6;letter-spacing:.04em}
+body.journey #letters .actions img{padding:4px;box-shadow:0 2px 6px #63422a22;background:#fffcf6}
+body.journey #letters .send{display:flex;align-items:center;gap:7px;min-height:42px;padding:8px 18px;background:#894731;color:#fff5df;border-radius:30px;letter-spacing:.15em}
+body.journey #letters output{font-size:12px;color:#89694d}
+@media(max-height:590px){body.journey #letters,body.journey #settings{padding:18px 22px}body.journey #letters .thread{max-height:22dvh;margin:6px 0}}
+body.journey #letters h2{flex:1}
+.paperSeal{display:block;position:relative;width:40px;flex-shrink:0}
+.origami{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 2px #6a32172b)}
+.foldingSheet{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 6px,#d3b09499 6px 7px),#fff9ec;border:1px solid #e2c7a8;box-shadow:0 4px 12px #502d2636;pointer-events:none}
+#paperFlock{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+body.journey :is(#moon,#spiral) button.listen{width:42px;flex:none;color:#ffe2a4;opacity:.66}
+body.journey :is(#moon,#spiral) button.listen[aria-pressed=true]{opacity:1;filter:drop-shadow(0 0 5px #ffba4d)}
+body.journey :is(#moon,#spiral) .listen[aria-pressed=true] ellipse{fill:currentColor}
+body.journey #moon .listen{order:1;margin-left:-2.8vw}
+@media(max-aspect-ratio:1/1){body.journey #moon .listen{position:absolute;left:0;bottom:0;margin:0}}
+@media(max-width:365px){body.journey #moon .listen{left:-10px}body.journey #moon .full{right:-10px}body.journey #spiral .lens button{min-width:37px;width:37px}}
+@media(max-width:780px) and (min-aspect-ratio:1/1){body.journey #moon .bottom{gap:1vw}body.journey #moon .listen{margin:0}body.journey #moon .paging{gap:0}body.journey #moon .count{grid-template-columns:35px 9px 35px;gap:3px}}
+body:not([data-place=garden]) #paperFlock,body:has(main[hidden]) #paperFlock,body.unfolding #paperFlock,body.lastLight #paperFlock{display:none}
+#paperFlock .hangingCrane{position:absolute;left:0;top:0;padding:0;border:none;pointer-events:auto;width:48px;height:48px;background:transparent;transition:opacity .34s;border-radius:50%;touch-action:manipulation;cursor:pointer;display:grid;place-items:center}
+#paperFlock .hangingCrane:is(.waiting,.aloft),body.gathering #paperFlock .hangingCrane{pointer-events:none;opacity:0;visibility:hidden}
+#paperFlock .pendant{display:block;position:relative;width:42px;transform-origin:50% -18px;animation:swingSilk 5.8s ease-in-out var(--phase) infinite alternate;transition:scale .35s}
+#paperFlock .pendant:before{content:"";position:absolute;bottom:57%;left:50%;width:1px;height:37px;background:linear-gradient(transparent,#ffdb9e 85%)}
+#paperFlock .pendant:after{content:"";position:absolute;left:50%;bottom:70%;width:4px;height:4px;border-radius:50%;transform:translateX(-50%);box-shadow:0 0 5px #ffd773,0 0 17px 6px #ffb44a80;background:#fff4d7}
+#paperFlock .pendant .origami{transform:scaleX(var(--direction));filter:drop-shadow(0 2px 2px #3a171ab5) drop-shadow(0 0 6px #ffb762bf)}
+#paperFlock .hangingCrane:is(:hover,:focus-visible) .pendant{scale:1.24}
+.carriedCrane{position:absolute;left:0;top:0;display:block;width:80px;filter:drop-shadow(0 0 12px #ffae61)}
+.origami .nearWing,.origami .farWing{transform-origin:50px 45px}
+.carriedCrane .nearWing,.hangingCrane:is(:hover,:focus-visible) .nearWing{animation:craneWing .55s ease-in-out infinite alternate}
+.carriedCrane .farWing,.hangingCrane:is(:hover,:focus-visible) .farWing{animation:craneWing .55s -.1s ease-in-out infinite alternate}
+.craneDust{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffeab6;box-shadow:0 0 11px 4px #ffb24ba6}
+@keyframes swingSilk{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes craneWing{from{transform:scaleY(.96) rotate(4deg)}to{transform:scaleY(-.35) rotate(-7deg)}}
+@media(max-width:620px){#paperFlock .pendant{width:36px}body.journey #letters h2{font-size:20px;letter-spacing:.05em}.paperSeal{width:33px}}
+body.still #paperFlock *,body.still #letters *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#paperFlock *,body.journey #letters *{animation:none!important;transition:none!important}}
+body[data-place=end]{touch-action:none;user-select:none;-webkit-user-select:none}
+body[data-place=end] #finale{transition:opacity .32s,visibility .32s;z-index:4;pointer-events:none}
+body[data-place=end] #again{min-height:44px;pointer-events:auto;touch-action:manipulation}
+body[data-place=end].inCrown #finale{opacity:0;visibility:hidden;pointer-events:none}
+body[data-place=end].inCrown #again{pointer-events:none}
+#crownLens{position:fixed;z-index:7;left:max(4.2%,env(safe-area-inset-left));bottom:max(2.8%,env(safe-area-inset-bottom));display:flex;align-items:center;gap:2px;color:#fff1ce}
+#crownLens button{display:grid;place-items:center;width:44px;height:44px;padding:0;filter:drop-shadow(0 1px 4px #08091a)}
+#crownLens svg{display:block;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px}
+body.inCrown #crownLens{border-radius:26px;background:#0a112657;box-shadow:inset 0 0 0 1px #ffdf9738}
+body.inCrown #lightTree{cursor:grab}
+body.panningCrown #lightTree,body.panningCrown #lightTree button{cursor:grabbing}
+body.panningCrown #lightTree .lit img{scale:1}
+@media(max-width:760px){#crownLens{left:max(10px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom))}}
+@media(max-aspect-ratio:1/1) and (max-height:720px){body[data-place=end] #finale{top:max(9px,env(safe-area-inset-top))}body[data-place=end] #finale p{line-height:1.7}}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/4){body[data-place=end] #finale{top:auto;bottom:13%;left:0;text-align:center}body[data-place=end] #finale p{line-height:1.65}}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:4/3){body[data-place=end] #finale{top:58%;left:5%}}
+
+
+

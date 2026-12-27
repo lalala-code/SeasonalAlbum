@@ -1,0 +1,36 @@
+#firstLight{position:fixed;inset:0;z-index:60;pointer-events:none;background:#060d18}
+body.journey.near #tree:focus-visible{outline:none}
+body.journey.near #pocketTools{position:fixed;z-index:8}
+body.journey.near main header #replyAll{position:static;transform:none}
+body.journey[data-place=garden] #meadow{filter:saturate(1.13) contrast(1.055)}
+body.journey[data-place=garden] #light{background:radial-gradient(ellipse 76% 79% at 49% 46%,transparent 43%,#07152024 75%,#05142177),linear-gradient(#19193252,transparent 17%,transparent 73%,#09132299);box-shadow:none}
+body.journey.near:is([data-place=garden]) :is(main header,#chapter,#seasonPicker,#pocketTools,body>footer){transition:opacity .8s}
+body.journey.near:is(.hushed,.lastLight,.unfolding) :is(main header,#chapter,#seasonPicker,#pocketTools,body>footer){opacity:0!important;pointer-events:none}
+body.journey.near main header{display:flex;align-items:center;gap:clamp(14px,2.4vw,45px);top:max(3.4%,env(safe-area-inset-top));right:4%}
+body.journey.near main header button,body.journey.near main #replyAll{font:15px Georgia,"Songti SC",SimSun,serif;color:#fff9e7;letter-spacing:.12em;text-shadow:0 1px 5px #140e23d9,0 1px 13px #2e1823bd}
+body.journey.near main header #grove,body.journey.near #pocketTools{background:none;border:none;backdrop-filter:none;box-shadow:none}
+body.journey.near main header #grove{display:flex;align-items:center;gap:9px;padding:6px}
+body.journey.near main #grove svg{display:block;width:19px;height:19px}
+body.journey.near main #chapter{top:calc(max(3.4%,env(safe-area-inset-top)) + 10px);left:4%}
+body.journey.near main #year{font:19px Georgia,serif;letter-spacing:.15em}
+body.journey.near #seasonPicker #currentSeason{position:relative;width:56px;height:56px;font:24px ink,SimSun,serif;letter-spacing:0;border:1px solid #ffedba9c;background:radial-gradient(ellipse at 36% 15%,#9675505c,#0f15254c);box-shadow:0 0 0 3px #221e292b,inset 0 0 0 3px #1c1c2b33,inset 0 0 0 4px #ffe6b247;backdrop-filter:blur(8px)}
+body.journey #currentSeason::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:repeating-conic-gradient(#ffe8ae 0deg 1deg,transparent 1deg 15deg);mask-image:radial-gradient(circle closest-side,transparent 85%,#000 87%);opacity:.8}
+body.journey #currentSeason::after{width:6px;height:6px;bottom:0;left:calc(50% - 3px);transform:rotate(45deg);border-radius:1px}
+body.journey.near #seasonPicker{bottom:max(3.6%,calc(env(safe-area-inset-bottom) + 11px))}
+body.journey.near #pocketTools{left:3.5%;bottom:max(3%,env(safe-area-inset-bottom));display:flex;gap:4px;align-items:center}
+body.journey.near #pocketTools button{font:14px SimSun,serif;display:flex;align-items:center;color:#fff5d2;padding:10px;text-shadow:0 1px 8px #130c22}
+body.journey.near #pocketTools button[hidden],body.journey #pocketTools[hidden]{display:none!important}
+body.journey.near #pocketTools #pocketFull{font-size:0;border:none}
+body.journey.near #pocketFull svg{width:19px;height:19px}
+#springVerse{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#06102180;color:#ffebc6;letter-spacing:.23em;line-height:1.95;font:clamp(22px,4vw,48px)/1.96 ink,SimSun,serif;pointer-events:none;opacity:0;z-index:24;transition:opacity 1s;text-shadow:0 0 24px #ffbc5b80}
+#springVerse.lit{opacity:1}
+.wish{position:fixed;left:0;top:0;pointer-events:none;z-index:82;border-radius:50%;width:7px;height:7px;background:#fffada;box-shadow:0 0 9px 5px #ffd177,0 0 33px 18px #ffab4380}
+@media(max-width:700px){
+ body.journey.near main header{gap:7px;right:3%}
+ body.journey.near main header button,body.journey.near main #replyAll{font-size:13px;letter-spacing:.055em;padding:5px}
+ body.journey.near main header #grove{gap:5px}
+ body.journey.near main #year{font-size:15px}
+ body.journey.near main #grove svg{width:16px;height:16px}
+ body.journey.near #seasonPicker #currentSeason{width:48px;height:48px;font-size:21px}
+}
+@media(max-width:380px){body.journey.near main #grove svg{display:none}body.journey.near main header{gap:0}}

@@ -1,0 +1,136 @@
+body #branches.lunar{color:#fff1d2;background:#0b1728;isolation:isolate;touch-action:none}
+#branches.lunar>:not(#moon,#orbit,#spiral){display:none!important}
+#moon,#moon *{box-sizing:border-box}
+#moon{position:absolute;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;--ivory:#fff2d7;--gold:#fdd899;--pad:max(24px,4vw);font:15px Georgia,"Songti SC",SimSun,serif;letter-spacing:.12em;isolation:isolate}
+#moon button{font:inherit;letter-spacing:inherit;display:flex;align-items:center;justify-content:center;gap:.65em;border:0;outline-offset:3px;background:transparent;padding:0;min-height:44px;transition:color .3s,filter .3s;white-space:nowrap}
+#moon button:hover{color:#ffe0a6;filter:drop-shadow(0 0 7px #ffc45f80)}
+#moon svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#moon canvas,#moon .hue,#moon .far,#moon .stage,#moon .shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#moon .hue{mix-blend-mode:screen;opacity:.46;transition:background-color 2.3s;mask-image:radial-gradient(ellipse 75% 50% at 50% 46%,black,transparent)}
+#moon .shade{background:radial-gradient(ellipse 66% 72%,transparent 55%,#0108135c 100%),linear-gradient(#050c163b,transparent 19%);z-index:1}
+#moon .tools,#moon .bottom,#moon .paging{position:absolute;z-index:12;transition:opacity 1s;opacity:1}
+#moon .tools{left:var(--pad);right:var(--pad);top:max(3.5%,env(safe-area-inset-top));display:flex;align-items:center;gap:clamp(18px,2.6vw,50px);text-shadow:0 1px 3px #0d1126}
+#moon .tools>button:first-child{margin-right:auto}
+#moon .tools>button:last-child svg{width:23px;height:23px}
+#moon .tools svg{color:var(--gold)}
+#moon .tools .split{width:1px;height:14px;background:#ffdf9f55}
+#moon .stage{perspective:1400px;z-index:5}
+#moon .far{z-index:2;overflow:hidden}
+#moon .distant{position:absolute;left:50%;top:45%;will-change:transform;box-shadow:0 4px 24px #09132c75;border:4px solid #ffe9c6;border-bottom-width:10px;border-radius:2px;object-fit:cover;transition:opacity .4s}
+#moon .drift{position:absolute;inset:0;z-index:3}
+#moon .paper{position:absolute;left:50%;top:45%;transform-style:preserve-3d;will-change:transform;transform-origin:50% 50%;pointer-events:auto;cursor:pointer;outline-offset:9px;-webkit-tap-highlight-color:transparent}
+#moon .hinge{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.22,.76,.21,1)}
+#moon .turned .hinge{transform:rotateY(-180deg)}
+#moon .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:var(--edge) var(--edge) 0;background-color:#fff6e6;background-image:linear-gradient(135deg,#fffdf6a1,#dfba8729),var(--fiber);box-shadow:0 30px 65px #00091a80,0 8px 16px #07102455,inset 0 0 0 1px #fff8e4;border-radius:3px;color:#674b39;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(.7px)}
+#moon .frame{position:relative;flex:1;width:100%;min-height:0;overflow:hidden;background:#ebddc5;box-shadow:0 0 1px #4d2c1c88}
+#moon .frame img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0;display:block;pointer-events:none}
+#moon .frame:after{content:"";position:absolute;inset:0;box-shadow:inset 0 1px 2px #0004;background:linear-gradient(115deg,transparent 25%,#fff7de24 42%,transparent 53%) var(--glint,35%) 0/250% 100%;pointer-events:none}
+#moon .imprint{flex:none;height:var(--foot);width:100%;position:relative;display:flex;align-items:center;justify-content:center}
+#moon .imprint time{font:italic clamp(15px,1.4vw,21px) Georgia,serif;letter-spacing:.17em;color:#534232}
+#moon .imprint .fern{position:absolute;left:2%;width:42px;height:28px;stroke-width:1.1;color:#987448}
+#moon .imprint .cycle{position:absolute;right:2%;width:18px;height:18px;color:#8b7151}
+#moon .back{transform:rotateY(180deg) translateZ(.7px);justify-content:center;overflow-y:auto;scrollbar-width:none;padding:14px 7%;text-align:center;white-space:pre-wrap;background-image:var(--fiber),repeating-linear-gradient(0deg,transparent 0 31px,#b8915a2e 31px 32px)}
+#moon .back time{font:italic 13px Georgia;letter-spacing:.14em;color:#98704f;margin:auto auto 12px}
+#moon .back .verse{font:clamp(18px,2.5vh,25px)/1.65 ink,KaiTi,STKaiti,serif;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;text-wrap:balance;margin:0 auto auto;letter-spacing:.035em}
+#moon .back .verse i{font:inherit;animation:inkDraw .65s both}
+#moon .back .verse.long{font-size:16px;line-height:1.6}
+@keyframes inkDraw{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
+#moon .elapsed{position:absolute;top:calc(45% + var(--half,18vh) + clamp(18px,3.7vh,42px));left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:13px;color:#ffedcb;letter-spacing:.21em;white-space:nowrap;text-shadow:0 1px 5px #091525,0 0 20px #132439;font-size:14px;z-index:6;transition:top .45s,opacity .4s}
+#moon .elapsed:before,#moon .elapsed:after{content:'';width:38px;height:1px;background:linear-gradient(90deg,transparent,#f6cc83);opacity:.85}
+#moon .elapsed:after{transform:rotate(180deg)}
+#moon .bottom{bottom:max(2.6%,env(safe-area-inset-bottom));left:var(--pad);right:var(--pad);height:68px;display:flex;align-items:center;gap:4vw}
+#moon .paging{position:static;display:flex;flex:none;align-items:center;justify-content:center;gap:13px;height:44px}
+#moon .paging button{width:35px;color:#f8dfa5}
+#moon .paging button:disabled{opacity:.35}
+/* Reserve three digits on both sides so the scrubber never moves under the pointer. */
+#moon .count{display:grid;grid-template-columns:48px 10px 48px;align-items:center;gap:7px;text-align:center;font:16px/1 Georgia,serif;letter-spacing:.06em;font-variant-numeric:lining-nums tabular-nums}
+#moon .count b{font-size:24px;font-style:italic;font-weight:400;text-align:right;color:#ffe3ae}
+#moon .count i{font-size:15px;color:#d3b586}
+#moon .count small{margin:0;padding:0;font:inherit;font-size:14px;letter-spacing:.13em;text-align:left;color:#e4d8c3}
+#moon .scale{height:60px;position:relative;flex:1;margin:0 17px;touch-action:none;cursor:ew-resize}
+#moon .track{position:absolute;inset:32px 0 auto;height:1px;background:linear-gradient(90deg,#f7cc83 var(--progress),#fcdfad42 var(--progress));pointer-events:none}
+#moon .track i{position:absolute;top:-3px;width:1px;height:7px;background:#e6ca944f}
+#moon .track i.major{height:13px;top:-6px;background:#f7d696b0}
+#moon .scale .year{position:absolute;top:-11px;transform:translateX(-50%);color:#dad2c5;font:13px Georgia;letter-spacing:.08em;min-width:40px}
+#moon .scale .year[aria-current=true]{color:#ffd998;text-shadow:0 0 8px #ffc16c80}
+#moon .beacon{position:absolute;left:var(--progress);top:32px;transform:translate(-50%,-50%) rotate(45deg);background:#ffe1a1;width:8px;height:8px;box-shadow:0 0 6px #ffcf76,0 0 18px 4px #ffad4760;pointer-events:none}
+#moon .beacon:after{content:'';position:absolute;inset:-4px;border:1px solid #ffdf99a6;border-radius:2px}
+#moon .pop{position:absolute;bottom:70px;transform:translateX(-50%);padding:5px 5px 7px;background:#fff3dc;color:#4e3928;box-shadow:0 4px 20px #0a1127a0;border-radius:2px;font:italic 12px Georgia;letter-spacing:.08em;text-align:center}
+#moon .pop{pointer-events:none}
+#moon .pop img{display:block;width:110px;height:78px;object-fit:contain;background:#e8dccb;margin-bottom:6px}
+#moon .bigYear{position:absolute;top:21%;left:50%;transform:translate(-50%,-50%);font:italic clamp(70px,14vw,196px) Georgia;color:#ffebc9;opacity:0;pointer-events:none}
+#moon .full{width:42px;color:var(--gold)}
+#moon.rest .tools,#moon.rest .bottom{opacity:0;pointer-events:none}
+#moon .tools:has(:focus-visible),#moon .bottom:has(:focus-visible){opacity:1;pointer-events:auto}
+#moon .narrow .imprint .fern,#moon .narrow .imprint .cycle{display:none}
+#moon .narrow .imprint time{font-size:13px;letter-spacing:.08em}
+#moon .back{inset:50% auto auto 50%;width:var(--back-width);height:var(--back-height);transform:translate(-50%,-50%) rotateY(180deg) translateZ(.7px);overscroll-behavior:contain}
+#moon:has(.turned) .elapsed{opacity:0}
+#moon .back time,#moon .back .verse{flex-shrink:0}
+#moon .stage .paper:not(.turned) .back{pointer-events:none}
+#moon .stage .paper.turned .face:first-child{pointer-events:none}
+#branches.lunar #orbit{z-index:15}
+#branches.lunar #orbitTitle{color:#ffedcd}
+#branches.lunar #orbitCaption,#branches.lunar #orbitTools{color:#f5e5c8}
+#moonReturn{position:fixed;right:4%;top:3%;z-index:18;letter-spacing:.12em;font-size:14px}
+#spiral{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#05091b;color:#ffebc9;z-index:20;touch-action:none;user-select:none;-webkit-user-select:none;--side:max(4vw,20px);--cap:max(3vh,env(safe-area-inset-top));--base:max(4vh,env(safe-area-inset-bottom));font:15px Georgia,"Songti SC",SimSun,serif;letter-spacing:.14em}
+#spiral[hidden]{display:none!important}
+#spiral canvas,#spiral .prints{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#spiral .prints{pointer-events:auto;touch-action:none;cursor:grab;z-index:1}
+#spiral .prints:active{cursor:grabbing}
+#spiral::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#04091c87,transparent 12%,transparent 83%,#03071c9e)}
+#spiral button{background:none;border:0;padding:0;min-height:44px;color:inherit;font:inherit;letter-spacing:inherit;text-shadow:0 1px 6px #050513;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#spiral button:focus-visible{outline:1px solid #ffdea1;outline-offset:4px}
+#spiral button:hover{color:white}
+#spiral .starlit-print{position:absolute;left:0;top:0;min-height:0;font-size:160px;width:1em;box-sizing:border-box;background:linear-gradient(130deg,#fffff6,#f8ead7 62%,#edd8bc);padding:.03125em .03125em .075em;box-shadow:0 .05em .1625em #020615ab,0 0 .0125em .00625em #ffefcd,0 0 .2375em var(--halo);border-radius:.0125em;transform-origin:0 0;touch-action:none}
+#spiral .starlit-print{height:auto;transition:none;will-change:transform}
+#spiral .starlit-print img{display:block;width:100%;height:auto;pointer-events:none}
+#spiral .stamp time,#spiral .stamp small{display:block;position:static;transform:none;margin:0;line-height:1.15}
+#spiral .starlit-print[aria-current=true]{box-shadow:0 .025em .125em #070b1d88,0 0 0 .0125em #ffedbd,0 0 .2125em #ffba6799,0 0 .5625em #f6b56866}
+#spiral .starlit-print:hover{filter:brightness(1.12)}
+#spiral .signature,#spiral #moonReturn,#spiral .lens,#spiral .stamp{position:absolute;display:flex;align-items:center;z-index:4;height:44px;line-height:1;text-shadow:0 1px 8px #030a1e}
+#spiral .signature{top:var(--cap);left:var(--side);gap:13px;letter-spacing:.3em;font-size:18px}
+#spiral .signature svg{width:38px;height:38px;stroke:#ffdb98;stroke-width:.85;fill:none}
+#spiral #moonReturn{top:var(--cap);right:var(--side);font-size:14px}
+#spiral .stamp{left:var(--side);bottom:var(--base);gap:18px;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:.16em;pointer-events:none}
+#spiral .stamp small{font:italic 14px Georgia,serif;color:#d2c3b2;letter-spacing:.08em;border-left:1px solid #ffdf994d;padding-left:18px}
+#spiral .lens{bottom:var(--base);right:calc(var(--side) - 9px);gap:7px}
+#spiral .lens button{min-width:44px;font-size:14px}
+#spiral .lens button svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.45;fill:none}
+#spiral .lens button:disabled{opacity:.35}
+@media(max-width:620px){
+ #spiral{--cap:max(1.8vh,env(safe-area-inset-top));--base:max(2.2vh,env(safe-area-inset-bottom))}
+ #spiral .signature{font-size:15px;gap:8px;letter-spacing:.18em}
+ #spiral .signature svg{width:30px;height:30px}
+ #spiral #moonReturn,#spiral .lens button{font-size:13px}
+ #spiral .stamp{height:44px;flex-direction:column;align-items:start;justify-content:center;gap:7px;font-size:13px}
+ #spiral .stamp small{border:0;padding:0;font-size:11px}
+ #spiral .lens{gap:0}
+}
+@media(max-height:500px){#spiral{--cap:1vh;--base:1vh}#spiral .signature{font-size:14px}#spiral .stamp{font-size:13px}}
+#moon.expanded .elapsed,#moon.expanded .far{opacity:0}
+#moon .retry{position:absolute;bottom:20%;left:50%;transform:translateX(-50%);z-index:8}
+@media(max-aspect-ratio:1/1){
+ #moon{--pad:5vw;font-size:13px;letter-spacing:.08em}
+ #moon .tools{gap:4vw;top:max(2.2%,env(safe-area-inset-top))}
+ #moon .tools button{gap:5px}
+ #moon .tools svg{width:17px;height:17px}
+ #moon .split{display:none}
+ #moon .bottom{height:103px;flex-direction:column-reverse;gap:0;bottom:max(1.6%,env(safe-area-inset-bottom))}
+ #moon .scale{width:calc(100% - 28px);flex:none;height:54px}
+ #moon .scale .year{font-size:11px;letter-spacing:0}
+ #moon .paging{gap:clamp(3px,calc(15vw - 45px),14px)}
+ #moon .full{position:absolute;right:0;bottom:0}
+ #moon .elapsed{font-size:13px}
+ #moon .imprint .fern{width:34px;height:23px}
+ #moon .back .verse{font-size:18px}
+ #moon .back .verse.long{font-size:15px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #moon .tools{top:1%;font-size:12px}
+ #moon .bottom{bottom:0;height:53px;gap:2vw}
+ #moon .scale .year{font-size:11px}
+ #moon .elapsed{font-size:11px}
+ #moon .paging{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){#moon *{animation:none!important;transition:none!important}}

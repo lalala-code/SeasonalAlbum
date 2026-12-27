@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>四季相册</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:linear-gradient(#82b7ce,#ffe1bf 63%,#514349);color:#422c3b;font-family:Georgia,SimSun,serif}
+canvas,#light{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#light{background:linear-gradient(0deg,#1913298c,transparent 15%);box-shadow:inset 0 0 90px #4227441f}
+section{position:absolute;top:29%;left:5%;text-align:center;transition:opacity 1.2s,transform 1.6s;text-shadow:0 1px 14px #fff5df9c}
+h1{font:normal min(4.55vw,8vh)/1.35 ink,serif;letter-spacing:.02em;margin:0;transform:rotate(-4deg)}
+small{display:block;letter-spacing:.48em;font-size:clamp(9px,.78vw,15px);margin:1.8vh 0 4vh;text-transform:uppercase}
+p{font-size:clamp(14px,1.13vw,22px);letter-spacing:.23em;margin:0}
+footer{position:absolute;left:5%;right:5%;bottom:5%;display:flex;align-items:center;justify-content:space-between;color:#fff6df;text-shadow:0 1px 6px #220f20}
+span{letter-spacing:.23em;font-size:13px}
+button{font:inherit;letter-spacing:.2em;color:inherit;background:none;border:none;cursor:pointer;text-shadow:inherit;padding:10px}
+#enter{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:15px}
+#enter:after{content:"";display:block;margin:8px auto 0;background:#fff3d6;height:1px;width:38%;transition:width .5s}
+#enter:hover:after{width:90%}
+.near section{opacity:0;transform:translateY(-18px)}
+#pause{font-size:17px}
+@media(max-aspect-ratio:1/1){section{top:7%;left:0;width:100%}h1{font-size:10vw}small{margin:1.4vh 0 2.3vh}footer{bottom:3%}span{font-size:10px;letter-spacing:.08em}#enter{font-size:13px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="stage"></canvas><canvas id="air"></canvas><div id="light"></div>
+<link rel="stylesheet" href="/assets/album.css">
+<link rel="stylesheet" href="/assets/journey.css">
+<link rel="stylesheet" href="/assets/garden.css">
+<link rel="stylesheet" href="/assets/immersion.css">
+<link rel="stylesheet" href="/assets/year-dial.css">
+<link rel="stylesheet" href="/assets/moon.css">
+<noscript>请启用 JavaScript 浏览相册。</noscript>
+<button id="tree" aria-label="点树走进四季"></button>
+<section><h1>四季相册</h1><small>Seasonal Album</small><p>随四季漫游</p>
+<div id="seasonDial" aria-hidden="true"><span>春</span><span>夏</span><span>秋</span><span>冬</span></div></section>
+<main hidden>
+ <div id="fireflies"></div><div id="whisper" role="status"></div>
+ <header><button id="grove"><span>树下相册</span></button><button id="letter"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.5" y="4" width="17" height="12" rx="1.5"/><path d="m2 5 8 6 8-6"/></svg><span>相册序言</span></button></header>
+ <div id="chapter">
+  <div id="yearPicker">
+   <button id="year" aria-expanded="false" aria-controls="years"></button>
+   <div id="years" role="group" aria-label="选择年份" hidden></div>
+  </div>
+ </div>
+ <div id="prints"></div>
+ <div id="guide" aria-live="polite"></div>
+ <button id="traveler" aria-label="让旅人带路" title="让旅人带路"></button>
+
+ <nav id="seasonPicker" aria-label="换季">
+  <button id="currentSeason" aria-expanded="false" aria-controls="seasons">春</button>
+  <div id="seasons" hidden></div>
+ </nav>
+</main>
+<aside id="branches" hidden aria-label="树下相册">
+ <div id="orbit" hidden></div><span id="volume" aria-live="polite"></span>
+</aside>
+<footer><span>Seasonal Album</span><button id="enter">走进四季　→</button><div><button id="sound" aria-label="开启音乐" aria-pressed="false">♫</button><button id="pause" aria-label="暂停动画">Ⅱ</button><button id="preferences" aria-label="设置" title="设置" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.6 2.6 2 .9 2.4-1.3 2.4 3.4-1.9 2 .3 2.4 2.1 1.6-1.5 3.8-2.7-.3-1.7 1.6-.1 2.6-4  .7-1.1-2.4-2.3-.7-2.2 1.5-2.8-3 1.5-2.3-.7-2.2L2 11.8l.7-4 2.7-.1L7 6l-.3-2.6z" transform="rotate(8 12 12)"/><circle cx="12" cy="12" r="3.5"/></svg></button></div></footer>
+<dialog id="settings" aria-labelledby="settingsTitle">
+ <button class="close" aria-label="关闭">×</button>
+ <h2 id="settingsTitle">四季设置</h2>
+ <form id="lock" method="post" action="/"><button name="lock" value="1">锁定相册并退出</button></form>
+ <label>自动换季<input id="cycle" type="checkbox" role="switch" checked></label>
+ <label for="fadeTime">换季过渡<output id="fadeLabel"></output></label>
+ <input id="fadeTime" type="range" min="1" max="60" value="20">
+ <label for="holdTime">每季停留<output id="holdLabel"></output></label>
+ <input id="holdTime" type="range" min="1" max="60" value="7">
+ <label>花径光迹<input id="hints" type="checkbox" role="switch" checked></label>
+ <div class="settingsActions"><button id="back">回到序章</button><button id="defaults">恢复默认</button><button id="done">完成</button></div>
+</dialog>
+<dialog id="viewer" aria-label="照片与序言"><button class="close" aria-label="关闭">×</button>
+ <article id="memory">
+  <canvas id="gather"></canvas>
+  <button id="printCard" aria-label="翻转相纸" aria-pressed="false">
+   <span id="front"><img alt="这一刻的回忆" draggable="false"><span id="caption"></span></span>
+   <span id="reverse"><span id="note"></span></span>
+  </button>
+  <div id="asideNote"><button id="turnCard">翻看背面</button>
+   <div id="albumPaging" hidden><button id="older" aria-label="上一张">‹</button><span id="photoNumber" aria-live="polite"></span><button id="newer" aria-label="下一张">›</button></div>
+   <button id="returnPath">回到花径　↵</button></div>
+ </article>
+ <article id="paper" hidden><h2>相册序言</h2><div id="words"></div><svg viewBox="0 0 220 92" width="165" style="display:block;margin:12px auto 0" fill="#714a3a" role="img" aria-label="树下的小猫">
+ <path d="M6 84Q52 78 214 84Q124 88 6 84M61 83Q78 74 70 42L46 26Q69 36 73 38L80 17L79 40L104 28L80 49Q74 78 95 83Z"/>
+ <g fill="#d6876b"><ellipse cx="51" cy="28" rx="34" ry="13"/><ellipse cx="94" cy="24" rx="32" ry="15"/><ellipse cx="72" cy="15" rx="26" ry="12"/><circle cx="135" cy="33" r="4"/><circle cx="147" cy="42" r="2"/></g>
+ <path d="M130 83Q126 76 135 63Q131 61 131 57L130 49L137 53Q142 51 147 53L153 48L152 59Q151 62 148 64Q156 76 151 82Z"/>
+ <path d="M149 80Q173 87 173 71Q172 66 169 69" stroke="#714a3a" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg><button id="stars">看满树星光</button></article>
+</dialog>
+<aside id="finale" hidden><p>满树星光</p><button id="again">再看一次春天　→</button></aside>
+<!--album-->
+<script src="/assets/three.min.js"></script>
+<script src="/assets/traveler-model.js"></script>
+<script src="/assets/bootstrap.js"></script>
+<script src="/assets/mobile.js"></script>
+<script src="/assets/light-tree.js"></script>
+<script src="/assets/album.js"></script>
+<script src="/assets/garden.js"></script>
+<script src="/assets/spring.js"></script>
+<script src="/assets/messages.js"></script>
+<script src="/assets/garden-ui.js"></script>
+<script src="/assets/soundscape.js"></script>
+<script src="/assets/immersion.js"></script>
+<script src="/assets/cranes.js"></script>
+<script src="/assets/canopy.js"></script>
+<script src="/assets/year-dial.js"></script>
+<script src="/assets/sky.js"></script>
+<script src="/assets/moon.js"></script>
+</body></html>
